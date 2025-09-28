@@ -8,22 +8,27 @@
       type="password"
       required
     />
-    <BaseButton type="submit" class="mt-2"> Entrar </BaseButton>
+    <BaseButton type="submit" @click="onSubmit" class="mt-2"> Entrar </BaseButton>
   </form>
 </template>
 
 <script lang="ts" setup>
   import { reactive } from 'vue';
+  import { useAuthStore } from '@/stores/auth';
+  import type { LoginPayload } from '~/types/empleado';
 
-  type LoginForm = {
-    usuario: string;
-    password: string;
-  };
+  const auth = useAuthStore();
 
-  const form = reactive<LoginForm>({ usuario: '', password: '' });
+  const form = reactive<LoginPayload>({ usuario: '', password: '' });
 
-  function onSubmit(e: Event) {
+  async function onSubmit(e: Event) {
     e.preventDefault();
     console.log('@@@ submit => login', form);
+    try {
+      await auth.login(form);
+      navigateTo('/dashboard');
+    } catch (error) {
+      console.error('@@@ Error en el login', error);
+    }
   }
 </script>

@@ -13,13 +13,13 @@ export const useAuthStore = defineStore('auth', {
   },
   actions: {
     async login(payload: LoginPayload) {
-      const { data } = await api.post('/empleado/login', payload);
+      const { data } = await api.post('/employee/login', payload);
       this.token = data.token;
       const decoded = JSON.parse(atob(data.token.split('.')[1])) as DecodedToken;
       this.user = decoded;
     },
     async register(payload: Empleado) {
-      await api.post('/empleado/create', payload);
+      await api.post('/employee/create', payload);
     },
     logout() {
       this.token = null;
